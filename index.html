@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Pembelajaran: Komponen Utama Komputer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&display=swap');
+        
+        body {
+            font-family: 'Comic Neue', cursive;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 50%, #1e40af 100%);
+            min-height: 100vh;
+        }
+        
+        .tech-card {
+            background: linear-gradient(145deg, #f0f9ff, #dbeafe);
+            border: 3px solid #3b82f6;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);
+        }
+        
+        .cpu-icon {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .zoom-hover {
+            transition: transform 0.3s ease;
+        }
+        
+        .zoom-hover:hover {
+            transform: scale(1.05);
+        }
+        
+        .slide-enter {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+            transition: width 0.5s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(145deg, #3b82f6, #1d4ed8);
+            border: 2px solid #1e40af;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(145deg, #1d4ed8, #1e40af);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+        
+        .component-card {
+            background: white;
+            border: 2px solid #3b82f6;
+            transition: all 0.3s ease;
+        }
+        
+        .component-card:hover {
+            border-color: #1d4ed8;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .correct-answer {
+            background: linear-gradient(145deg, #dbeafe, #bfdbfe);
+            border-color: #3b82f6;
+        }
+        
+        .wrong-answer {
+            background: linear-gradient(145deg, #fef2f2, #fecaca);
+            border-color: #ef4444;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+    <div id="app" class="min-h-screen">
+        <!-- Progress Bar -->
+        <div class="fixed top-0 left-0 w-full bg-white/20 h-2 z-50">
+            <div id="progressBar" class="progress-bar h-full w-0"></div>
+        </div>
+        
+        <!-- Main Container -->
+        <div class="container mx-auto px-4 py-8 pt-12">
+            <!-- S0: Onboarding -->
+            <div id="s0" class="section active">
+                <div class="max-w-2xl mx-auto tech-card rounded-3xl p-8 text-center">
+                    <div class="cpu-icon text-6xl mb-6">💻</div>
+                    <h1 class="text-3xl font-bold text-blue-800 mb-6">Selamat Datang di Pembelajaran Komponen Komputer!</h1>
+                    
+                    <div class="mb-8">
+                        <label class="block text-lg font-semibold text-blue-700 mb-3">Siapa nama kamu?</label>
+                        <input type="text" id="studentName" class="w-full p-4 rounded-xl border-2 border-blue-300 focus:border-blue-500 focus:outline-none text-lg text-center" placeholder="Masukkan nama kamu di sini...">
+                    </div>
+                    
+                    <div class="bg-blue-50 rounded-xl p-6 mb-8">
+                        <h3 class="text-lg font-semibold text-blue-800 mb-3">🎯 Tips Navigasi:</h3>
+                        <div class="text-left space-y-2 text-blue-700">
+                            <p>• Gunakan tombol <span class="bg-blue-200 px-2 py-1 rounded">Lanjut</span> untuk melanjutkan</p>
+                            <p>• Gunakan tombol <span class="bg-blue-200 px-2 py-1 rounded">Kembali</span> untuk kembali</p>
+                            <p>• Ikuti setiap aktivitas dengan semangat! 🌟</p>
+                        </div>
+                    </div>
+                    
+                    <button onclick="startLearning()" class="btn-primary text-white px-8 py-4 rounded-xl font-bold text-lg zoom-hover">
+                        🚀 Mulai Belajar!
+                    </button>
+                </div>
+            </div>
+
+            <!-- S1: Activation -->
+            <div id="s1" class="section hidden">
+                <div class="max-w-2xl mx-auto tech-card rounded-3xl p-8 text-center slide-enter">
+                    <div class="text-6xl mb-6">🤔</div>
+                    <h2 class="text-2xl font-bold text-blue-800 mb-6">Pertanyaan Pemantik</h2>
+                    
+                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 mb-8">
+                        <p class="text-xl text-blue-700 leading-relaxed">
+                            Pernahkah kamu bertanya-tanya apa yang ada di dalam komputer? 🖥️<br><br>
+                            Bagaimana komputer bisa berpikir dan menjalankan program? 🧠<br><br>
+                            Ayo kita bongkar dan pelajari komponen-komponen penting komputer! 🔧
+                        </p>
+                    </div>
+                    
+                    <div class="flex gap-4 justify-center">
+                        <button onclick="previousSection()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                            ← Kembali
+                        </button>
+                        <button onclick="nextSection()" class="btn-primary text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                            Lanjut →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S2: Mini-Lesson -->
+            <div id="s2" class="section hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="tech-card rounded-3xl p-8 slide-enter">
+                        <div class="text-center mb-8">
+                            <h2 class="text-2xl font-bold text-blue-800">Komponen Utama Komputer</h2>
+                            <p class="text-blue-600 mt-2">Slide <span id="slideNumber">1</span> dari 17</p>
+                        </div>
+                        
+                        <div id="slideContent" class="min-h-96">
+                            <!-- Slide content will be populated by JavaScript -->
+                        </div>
+                        
+                        <div class="flex justify-between items-center mt-8">
+                            <button onclick="previousSlide()" id="prevSlideBtn" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover disabled:opacity-50 disabled:cursor-not-allowed">
+                                ← Slide Sebelumnya
+                            </button>
+                            <div class="flex space-x-2">
+                                <!-- Slide indicators will be populated by JavaScript -->
+                                <div id="slideIndicators"></div>
+                            </div>
+                            <button onclick="nextSlide()" id="nextSlideBtn" class="btn-primary text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                                Slide Selanjutnya →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S3: Interactive Activity 1 -->
+            <div id="s3" class="section hidden">
+                <div class="max-w-4xl mx-auto tech-card rounded-3xl p-8 slide-enter">
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl font-bold text-blue-800">🎯 Aktivitas 1: Klasifikasi Komponen</h2>
+                        <p class="text-blue-600 mt-2">Kelompokkan komponen ke Hardware atau Software!</p>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-lg font-semibold text-blue-700 mb-3">Pilih Level:</label>
+                        <div class="flex gap-4 justify-center">
+                            <button onclick="setActivity1Level('easy')" class="level-btn bg-blue-400 hover:bg-blue-500 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                                😊 Mudah
+                            </button>
+                            <button onclick="setActivity1Level('medium')" class="level-btn bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                                🤔 Sedang
+                            </button>
+                            <button onclick="setActivity1Level('hard')" class="level-btn bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                                🔥 Sukar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="activity1Content" class="min-h-96">
+                        <p class="text-center text-blue-600 text-lg">Pilih level untuk memulai aktivitas!</p>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mt-8">
+                        <button onclick="previousSection()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                            ← Kembali
+                        </button>
+                        <button onclick="nextSection()" id="activity1NextBtn" class="btn-primary text-white px-6 py-3 rounded-xl font-bold zoom-hover opacity-50 cursor-not-allowed" disabled>
+                            Lanjut →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S4: Interactive Activity 2 -->
+            <div id="s4" class="section hidden">
+                <div class="max-w-4xl mx-auto tech-card rounded-3xl p-8 slide-enter">
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl font-bold text-blue-800">🎭 Aktivitas 2: Memory Match Komponen</h2>
+                        <p class="text-blue-600 mt-2">Temukan pasangan komponen komputer yang sama!</p>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-lg font-semibold text-blue-700 mb-3">Pilih Level:</label>
+                        <div class="flex gap-4 justify-center">
+                            <button onclick="setActivity2Level('easy')" class="level-btn bg-blue-400 hover:bg-blue-500 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                                😊 Mudah (4 kartu)
+                            </button>
+                            <button onclick="setActivity2Level('medium')" class="level-btn bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                                🤔 Sedang (8 kartu)
+                            </button>
+                            <button onclick="setActivity2Level('hard')" class="level-btn bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                                🔥 Sukar (12 kartu)
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="activity2Content" class="min-h-96">
+                        <p class="text-center text-blue-600 text-lg">Pilih level untuk memulai aktivitas!</p>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mt-8">
+                        <button onclick="previousSection()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                            ← Kembali
+                        </button>
+                        <button onclick="nextSection()" id="activity2NextBtn" class="btn-primary text-white px-6 py-3 rounded-xl font-bold zoom-hover opacity-50 cursor-not-allowed" disabled>
+                            Lanjut →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S5: Reflection -->
+            <div id="s5" class="section hidden">
+                <div class="max-w-2xl mx-auto tech-card rounded-3xl p-8 slide-enter">
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">🤗</div>
+                        <h2 class="text-2xl font-bold text-blue-800">Refleksi</h2>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-blue-50 rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-blue-800 mb-4">Mari kita renungkan pembelajaran hari ini:</h3>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-blue-700 font-medium mb-2">1. Sebutkan 3 komponen hardware yang kamu ketahui:</label>
+                                    <textarea class="w-full p-3 rounded-lg border-2 border-blue-300 focus:border-blue-500 focus:outline-none" rows="3" placeholder="Contoh: CPU, RAM, Keyboard..."></textarea>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-blue-700 font-medium mb-2">2. Apa perbedaan antara hardware dan software?</label>
+                                    <textarea class="w-full p-3 rounded-lg border-2 border-blue-300 focus:border-blue-500 focus:outline-none" rows="3" placeholder="Tuliskan pemahamanmu tentang perbedaan keduanya..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mt-8">
+                        <button onclick="previousSection()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                            ← Kembali
+                        </button>
+                        <button onclick="nextSection()" class="btn-primary text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                            Lanjut ke Kuis →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S6: Assessment -->
+            <div id="s6" class="section hidden">
+                <div class="max-w-3xl mx-auto tech-card rounded-3xl p-8 slide-enter">
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">📝</div>
+                        <h2 class="text-2xl font-bold text-blue-800">Kuis Evaluasi</h2>
+                        <p class="text-blue-600 mt-2">Soal <span id="questionNumber">1</span> dari 10</p>
+                    </div>
+                    
+                    <div id="quizContent" class="min-h-96">
+                        <!-- Quiz content will be populated by JavaScript -->
+                    </div>
+                    
+                    <div class="flex justify-between items-center mt-8">
+                        <button onclick="previousQuestion()" id="prevQuestionBtn" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover disabled:opacity-50 disabled:cursor-not-allowed">
+                            ← Soal Sebelumnya
+                        </button>
+                        <div class="text-center">
+                            <p class="text-blue-700 font-medium">Skor: <span id="currentScore">0</span>/10</p>
+                        </div>
+                        <button onclick="nextQuestion()" id="nextQuestionBtn" class="btn-primary text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                            Soal Selanjutnya →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S7: Wrap-up -->
+            <div id="s7" class="section hidden">
+                <div class="max-w-2xl mx-auto tech-card rounded-3xl p-8 text-center slide-enter">
+                    <div class="text-6xl mb-6">🎉</div>
+                    <h2 class="text-2xl font-bold text-blue-800 mb-6">Selamat! Pembelajaran Selesai</h2>
+                    
+                    <div id="finalResults" class="mb-8">
+                        <!-- Results will be populated by JavaScript -->
+                    </div>
+                    
+                    <div class="bg-blue-50 rounded-xl p-6 mb-8">
+                        <h3 class="text-lg font-semibold text-blue-800 mb-4">📚 Rangkuman Pembelajaran:</h3>
+                        <div class="text-left space-y-2 text-blue-700">
+                            <p>• <strong>Hardware:</strong> Komponen fisik komputer (CPU, RAM, keyboard, monitor)</p>
+                            <p>• <strong>Software:</strong> Program dan aplikasi (OS, browser, game)</p>
+                            <p>• <strong>CPU:</strong> Otak komputer yang memproses data</p>
+                            <p>• <strong>RAM:</strong> Memori sementara untuk menjalankan program</p>
+                            <p>• <strong>Storage:</strong> Penyimpanan permanen data (HDD/SSD)</p>
+                            <p>• <strong>Input/Output:</strong> Perangkat untuk berinteraksi dengan komputer</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-blue-700 text-lg mb-8">
+                        <p class="font-semibold">Terus semangat belajar! 🌟</p>
+                        <p>Sekarang kamu sudah memahami bagaimana komputer bekerja dari dalam!</p>
+                    </div>
+                    
+                    <button onclick="restartModule()" class="btn-primary text-white px-8 py-4 rounded-xl font-bold text-lg zoom-hover">
+                        🔄 Ulangi Pembelajaran
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Audio Context and Sound Effects
+        let audioContext;
+        let sounds = {};
+        
+        // Initialize audio context and create sounds
+        function initializeAudio() {
+            try {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                createSounds();
+            } catch (e) {
+                console.log('Audio not supported');
+            }
+        }
+        
+        // Create sound effects using Web Audio API
+        function createSounds() {
+            // Button click sound
+            sounds.click = createTone(800, 0.1, 'sine');
+            
+            // Correct answer sound
+            sounds.correct = createMelody([
+                {freq: 523, duration: 0.15}, // C
+                {freq: 659, duration: 0.15}, // E
+                {freq: 784, duration: 0.3}   // G
+            ]);
+            
+            // Wrong answer sound
+            sounds.wrong = createTone(200, 0.3, 'sawtooth');
+            
+            // Success/completion sound
+            sounds.success = createMelody([
+                {freq: 523, duration: 0.1}, // C
+                {freq: 659, duration: 0.1}, // E
+                {freq: 784, duration: 0.1}, // G
+                {freq: 1047, duration: 0.2}  // C high
+            ]);
+            
+            // Level complete sound
+            sounds.levelComplete = createMelody([
+                {freq: 440, duration: 0.1}, // A
+                {freq: 523, duration: 0.1}, // C
+                {freq: 659, duration: 0.2}  // E
+            ]);
+        }
+        
+        function createTone(frequency, duration, type = 'sine') {
+            return () => {
+                if (!audioContext) return;
+                
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+                oscillator.type = type;
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + duration);
+            };
+        }
+        
+        function createMelody(notes) {
+            return () => {
+                if (!audioContext) return;
+                
+                let currentTime = audioContext.currentTime;
+                
+                notes.forEach(note => {
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.setValueAtTime(note.freq, currentTime);
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0.1, currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, currentTime + note.duration);
+                    
+                    oscillator.start(currentTime);
+                    oscillator.stop(currentTime + note.duration);
+                    
+                    currentTime += note.duration;
+                });
+            };
+        }
+        
+        function playSound(soundName) {
+            if (sounds[soundName]) {
+                sounds[soundName]();
+            }
+        }
+        
+        // Add click sound to buttons
+        function addButtonSound(element) {
+            element.addEventListener('click', () => {
+                playSound('click');
+            });
+        }
+        
+        // Global variables
+        let currentSection = 0;
+        let currentSlide = 0;
+        let currentQuestion = 0;
+        let studentName = '';
+        let quizScore = 0;
+        let quizAnswers = [];
+        let activity1Completed = false;
+        let activity2Completed = false;
+        let activity2Levels = {
+            easy: false,
+            medium: false,
+            hard: false
+        };
+        let activity1Levels = {
+            easy: false,
+            medium: false,
+            hard: false
+        };
+        
+        // Slide content
+        const slides = [
+            {
+                title: "Apa itu Komponen Komputer? 🔧",
+                content: `
+                    <div class="text-center">
+                        <div class="text-8xl mb-6">🔧</div>
+                        <h3 class="text-xl font-bold text-blue-800 mb-4">Komputer terdiri dari berbagai komponen yang bekerja sama:</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300">
+                                <div class="text-3xl mb-2">🔩</div>
+                                <p class="font-semibold text-blue-700">Hardware</p>
+                                <p class="text-sm text-blue-600">Komponen fisik yang bisa dipegang</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300">
+                                <div class="text-3xl mb-2">💿</div>
+                                <p class="font-semibold text-blue-700">Software</p>
+                                <p class="text-sm text-blue-600">Program dan aplikasi</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Hardware vs Software 🔩💿",
+                content: `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-orange-50 rounded-xl p-6 border-2 border-orange-300">
+                            <h4 class="text-lg font-bold text-orange-800 mb-4">🔩 Hardware</h4>
+                            <ul class="space-y-2 text-orange-700">
+                                <li>• Komponen fisik komputer</li>
+                                <li>• Bisa dipegang dan dilihat</li>
+                                <li>• Contoh: CPU, RAM, keyboard</li>
+                                <li>• Rusak = perlu diganti</li>
+                            </ul>
+                            <div class="text-4xl mt-4 text-center">⚙️</div>
+                        </div>
+                        <div class="bg-blue-50 rounded-xl p-6 border-2 border-blue-300">
+                            <h4 class="text-lg font-bold text-blue-800 mb-4">💿 Software</h4>
+                            <ul class="space-y-2 text-blue-700">
+                                <li>• Program dan aplikasi</li>
+                                <li>• Tidak bisa dipegang</li>
+                                <li>• Contoh: Windows, Chrome, game</li>
+                                <li>• Error = perlu diperbaiki/install ulang</li>
+                            </ul>
+                            <div class="text-4xl mt-4 text-center">📱</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "CPU - Otak Komputer 🧠",
+                content: `
+                    <div class="text-center">
+                        <div class="text-8xl mb-6">🧠</div>
+                        <h3 class="text-xl font-bold text-blue-800 mb-6">Central Processing Unit (CPU)</h3>
+                        
+                        <div class="bg-blue-50 rounded-xl p-6 border-2 border-blue-300 mb-6">
+                            <h4 class="text-lg font-bold text-blue-800 mb-4">🎯 Fungsi CPU</h4>
+                            <p class="text-blue-700 text-lg">Memproses semua instruksi dan perhitungan komputer</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300">
+                                <div class="text-3xl mb-2">📥</div>
+                                <p class="font-semibold text-blue-700">Menerima Instruksi</p>
+                                <p class="text-sm text-blue-600">Dari program yang berjalan</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300">
+                                <div class="text-3xl mb-2">⚡</div>
+                                <p class="font-semibold text-blue-700">Memproses Data</p>
+                                <p class="text-sm text-blue-600">Melakukan perhitungan</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300">
+                                <div class="text-3xl mb-2">📤</div>
+                                <p class="font-semibold text-blue-700">Mengirim Hasil</p>
+                                <p class="text-sm text-blue-600">Ke komponen lain</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "RAM - Memori Kerja 🧮",
+                content: `
+                    <div class="text-center">
+                        <div class="text-8xl mb-6">🧮</div>
+                        <h3 class="text-xl font-bold text-blue-800 mb-6">Random Access Memory (RAM)</h3>
+                        
+                        <div class="bg-green-50 rounded-xl p-6 border-2 border-green-300 mb-6">
+                            <h4 class="text-lg font-bold text-green-800 mb-4">💡 Analogi RAM</h4>
+                            <p class="text-green-700 text-lg">RAM seperti meja kerja - semakin luas, semakin banyak pekerjaan yang bisa dilakukan bersamaan!</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-white rounded-xl p-6 border-2 border-blue-300">
+                                <h4 class="font-bold text-blue-800 mb-3">✅ Fungsi RAM</h4>
+                                <ul class="text-left space-y-2 text-blue-700">
+                                    <li>• Menyimpan data sementara</li>
+                                    <li>• Menjalankan program aktif</li>
+                                    <li>• Akses data sangat cepat</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white rounded-xl p-6 border-2 border-blue-300">
+                                <h4 class="font-bold text-blue-800 mb-3">⚠️ Sifat RAM</h4>
+                                <ul class="text-left space-y-2 text-blue-700">
+                                    <li>• Data hilang saat mati</li>
+                                    <li>• Kapasitas terbatas</li>
+                                    <li>• Perlu listrik terus-menerus</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Storage - Penyimpanan Data 💾",
+                content: `
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">💾</div>
+                        <h3 class="text-xl font-bold text-blue-800 mb-6">Perangkat Penyimpanan</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="text-center">
+                                <div class="text-6xl mb-4">💿</div>
+                                <h4 class="text-lg font-bold text-blue-800 mb-3">Hard Disk Drive (HDD)</h4>
+                                <ul class="text-left space-y-2 text-blue-700">
+                                    <li>• Penyimpanan mekanis</li>
+                                    <li>• Kapasitas besar, harga murah</li>
+                                    <li>• Kecepatan lebih lambat</li>
+                                    <li>• Ada piringan yang berputar</li>
+                                </ul>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-6xl mb-4">⚡</div>
+                                <h4 class="text-lg font-bold text-blue-800 mb-3">Solid State Drive (SSD)</h4>
+                                <ul class="text-left space-y-2 text-blue-700">
+                                    <li>• Penyimpanan elektronik</li>
+                                    <li>• Kecepatan sangat cepat</li>
+                                    <li>• Lebih tahan banting</li>
+                                    <li>• Harga lebih mahal</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Motherboard - Papan Induk 🔌",
+                content: `
+                    <div class="text-center">
+                        <div class="text-8xl mb-6">🔌</div>
+                        <h3 class="text-xl font-bold text-blue-800 mb-6">Motherboard</h3>
+                        
+                        <div class="bg-purple-50 rounded-xl p-6 border-2 border-purple-300 mb-6">
+                            <h4 class="text-lg font-bold text-purple-800 mb-4">🏗️ Fungsi Motherboard</h4>
+                            <p class="text-purple-700 text-lg">Menghubungkan semua komponen komputer agar bisa berkomunikasi</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300">
+                                <div class="text-3xl mb-2">🧠</div>
+                                <p class="font-semibold text-blue-700">Socket CPU</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300">
+                                <div class="text-3xl mb-2">🧮</div>
+                                <p class="font-semibold text-blue-700">Slot RAM</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300">
+                                <div class="text-3xl mb-2">🔌</div>
+                                <p class="font-semibold text-blue-700">Port USB</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300">
+                                <div class="text-3xl mb-2">⚡</div>
+                                <p class="font-semibold text-blue-700">Power Connector</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Perangkat Input 📥",
+                content: `
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">📥</div>
+                        <h3 class="text-xl font-bold text-blue-800 mb-6">Perangkat Input - Memasukkan Data</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">⌨️</div>
+                                <p class="font-semibold text-blue-700">Keyboard</p>
+                                <p class="text-sm text-blue-600">Mengetik teks</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">🖱️</div>
+                                <p class="font-semibold text-blue-700">Mouse</p>
+                                <p class="text-sm text-blue-600">Menggerakkan kursor</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">🎤</div>
+                                <p class="font-semibold text-blue-700">Microphone</p>
+                                <p class="text-sm text-blue-600">Merekam suara</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">📷</div>
+                                <p class="font-semibold text-blue-700">Camera</p>
+                                <p class="text-sm text-blue-600">Mengambil gambar</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">👆</div>
+                                <p class="font-semibold text-blue-700">Touchscreen</p>
+                                <p class="text-sm text-blue-600">Sentuh layar</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">🎮</div>
+                                <p class="font-semibold text-blue-700">Gamepad</p>
+                                <p class="text-sm text-blue-600">Bermain game</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Perangkat Output 📤",
+                content: `
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">📤</div>
+                        <h3 class="text-xl font-bold text-blue-800 mb-6">Perangkat Output - Menampilkan Hasil</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">🖥️</div>
+                                <p class="font-semibold text-blue-700">Monitor</p>
+                                <p class="text-sm text-blue-600">Menampilkan gambar</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">🔊</div>
+                                <p class="font-semibold text-blue-700">Speaker</p>
+                                <p class="text-sm text-blue-600">Mengeluarkan suara</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">🖨️</div>
+                                <p class="font-semibold text-blue-700">Printer</p>
+                                <p class="text-sm text-blue-600">Mencetak dokumen</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">🎧</div>
+                                <p class="font-semibold text-blue-700">Headphone</p>
+                                <p class="text-sm text-blue-600">Suara pribadi</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">📽️</div>
+                                <p class="font-semibold text-blue-700">Projector</p>
+                                <p class="text-sm text-blue-600">Tampilan besar</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">💡</div>
+                                <p class="font-semibold text-blue-700">LED Indicator</p>
+                                <p class="text-sm text-blue-600">Status komputer</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Operating System (OS) 🖥️",
+                content: `
+                    <div class="text-center">
+                        <div class="text-8xl mb-6">🖥️</div>
+                        <h3 class="text-xl font-bold text-blue-800 mb-6">Sistem Operasi</h3>
+                        
+                        <div class="bg-indigo-50 rounded-xl p-6 border-2 border-indigo-300 mb-6">
+                            <h4 class="text-lg font-bold text-indigo-800 mb-4">🎯 Fungsi OS</h4>
+                            <p class="text-indigo-700 text-lg">Mengelola hardware dan menjalankan aplikasi</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300">
+                                <div class="text-3xl mb-2">🪟</div>
+                                <p class="font-semibold text-blue-700">Windows</p>
+                                <p class="text-sm text-blue-600">Microsoft</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300">
+                                <div class="text-3xl mb-2">🍎</div>
+                                <p class="font-semibold text-blue-700">macOS</p>
+                                <p class="text-sm text-blue-600">Apple</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300">
+                                <div class="text-3xl mb-2">🐧</div>
+                                <p class="font-semibold text-blue-700">Linux</p>
+                                <p class="text-sm text-blue-600">Open Source</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Aplikasi Software 📱",
+                content: `
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">📱</div>
+                        <h3 class="text-xl font-bold text-blue-800 mb-6">Jenis-jenis Aplikasi</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">🌐</div>
+                                <p class="font-semibold text-blue-700">Web Browser</p>
+                                <p class="text-sm text-blue-600">Chrome, Firefox</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">📝</div>
+                                <p class="font-semibold text-blue-700">Office Suite</p>
+                                <p class="text-sm text-blue-600">Word, Excel</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">🎮</div>
+                                <p class="font-semibold text-blue-700">Games</p>
+                                <p class="text-sm text-blue-600">Hiburan</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">🎨</div>
+                                <p class="font-semibold text-blue-700">Design Tools</p>
+                                <p class="text-sm text-blue-600">Photoshop, Canva</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">🎵</div>
+                                <p class="font-semibold text-blue-700">Media Player</p>
+                                <p class="text-sm text-blue-600">Spotify, VLC</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">💬</div>
+                                <p class="font-semibold text-blue-700">Chat Apps</p>
+                                <p class="text-sm text-blue-600">WhatsApp, Discord</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">🛡️</div>
+                                <p class="font-semibold text-blue-700">Antivirus</p>
+                                <p class="text-sm text-blue-600">Keamanan</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">📚</div>
+                                <p class="font-semibold text-blue-700">Educational</p>
+                                <p class="text-sm text-blue-600">Khan Academy</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Latihan Cepat 1 🏃‍♂️",
+                content: `
+                    <div class="text-center">
+                        <h3 class="text-xl font-bold text-blue-800 mb-6">Mana yang Termasuk Hardware?</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="quickQuiz1">
+                            <div class="component-card rounded-xl p-4 cursor-pointer" onclick="selectQuickAnswer(this, true)">
+                                <div class="text-4xl mb-2">⌨️</div>
+                                <p class="font-semibold text-blue-700">Keyboard</p>
+                            </div>
+                            <div class="component-card rounded-xl p-4 cursor-pointer" onclick="selectQuickAnswer(this, false)">
+                                <div class="text-4xl mb-2">🌐</div>
+                                <p class="font-semibold text-blue-700">Chrome</p>
+                            </div>
+                            <div class="component-card rounded-xl p-4 cursor-pointer" onclick="selectQuickAnswer(this, true)">
+                                <div class="text-4xl mb-2">🧠</div>
+                                <p class="font-semibold text-blue-700">CPU</p>
+                            </div>
+                            <div class="component-card rounded-xl p-4 cursor-pointer" onclick="selectQuickAnswer(this, false)">
+                                <div class="text-4xl mb-2">🎮</div>
+                                <p class="font-semibold text-blue-700">Game</p>
+                            </div>
+                        </div>
+                        <div id="quickResult1" class="mt-6 text-lg font-semibold"></div>
+                    </div>
+                `
+            },
+            {
+                title: "Latihan Cepat 2 🏃‍♀️",
+                content: `
+                    <div class="text-center">
+                        <h3 class="text-xl font-bold text-blue-800 mb-6">Mana yang Termasuk Perangkat Output?</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="quickQuiz2">
+                            <div class="component-card rounded-xl p-4 cursor-pointer" onclick="selectQuickAnswer2(this, false)">
+                                <div class="text-4xl mb-2">⌨️</div>
+                                <p class="font-semibold text-blue-700">Keyboard</p>
+                            </div>
+                            <div class="component-card rounded-xl p-4 cursor-pointer" onclick="selectQuickAnswer2(this, true)">
+                                <div class="text-4xl mb-2">🖥️</div>
+                                <p class="font-semibold text-blue-700">Monitor</p>
+                            </div>
+                            <div class="component-card rounded-xl p-4 cursor-pointer" onclick="selectQuickAnswer2(this, false)">
+                                <div class="text-4xl mb-2">🖱️</div>
+                                <p class="font-semibold text-blue-700">Mouse</p>
+                            </div>
+                            <div class="component-card rounded-xl p-4 cursor-pointer" onclick="selectQuickAnswer2(this, true)">
+                                <div class="text-4xl mb-2">🔊</div>
+                                <p class="font-semibold text-blue-700">Speaker</p>
+                            </div>
+                        </div>
+                        <div id="quickResult2" class="mt-6 text-lg font-semibold"></div>
+                    </div>
+                `
+            },
+            {
+                title: "Cara Kerja Komputer 🔄",
+                content: `
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">🔄</div>
+                        <h3 class="text-xl font-bold text-blue-800 mb-6">Bagaimana Komputer Bekerja?</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <div class="bg-white rounded-xl p-6 border-2 border-blue-300">
+                                <div class="text-4xl mb-3">1️⃣</div>
+                                <h4 class="font-bold text-blue-800 mb-2">Input</h4>
+                                <p class="text-blue-700 text-sm">User memberikan perintah melalui keyboard/mouse</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-6 border-2 border-blue-300">
+                                <div class="text-4xl mb-3">2️⃣</div>
+                                <h4 class="font-bold text-blue-800 mb-2">Process</h4>
+                                <p class="text-blue-700 text-sm">CPU memproses perintah dengan bantuan RAM</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-6 border-2 border-blue-300">
+                                <div class="text-4xl mb-3">3️⃣</div>
+                                <h4 class="font-bold text-blue-800 mb-2">Storage</h4>
+                                <p class="text-blue-700 text-sm">Data disimpan di HDD/SSD jika diperlukan</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-6 border-2 border-blue-300">
+                                <div class="text-4xl mb-3">4️⃣</div>
+                                <h4 class="font-bold text-blue-800 mb-2">Output</h4>
+                                <p class="text-blue-700 text-sm">Hasil ditampilkan di monitor/speaker</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Tips Merawat Komputer 🛠️",
+                content: `
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">🛠️</div>
+                        <h3 class="text-xl font-bold text-blue-800 mb-6">Cara Merawat Komputer</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-white rounded-xl p-6 border-2 border-blue-300">
+                                <h4 class="font-bold text-blue-800 mb-3">🔧 Perawatan Hardware</h4>
+                                <ul class="text-left space-y-2 text-blue-700">
+                                    <li>• Bersihkan debu secara rutin</li>
+                                    <li>• Jangan makan/minum di dekat komputer</li>
+                                    <li>• Matikan komputer dengan benar</li>
+                                    <li>• Jaga suhu ruangan</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white rounded-xl p-6 border-2 border-blue-300">
+                                <h4 class="font-bold text-blue-800 mb-3">💿 Perawatan Software</h4>
+                                <ul class="text-left space-y-2 text-blue-700">
+                                    <li>• Update OS dan aplikasi</li>
+                                    <li>• Install antivirus</li>
+                                    <li>• Hapus file yang tidak perlu</li>
+                                    <li>• Backup data penting</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Perkembangan Komputer 📈",
+                content: `
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">📈</div>
+                        <h3 class="text-xl font-bold text-blue-800 mb-6">Evolusi Komputer</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">🏛️</div>
+                                <p class="font-semibold text-blue-700">1940s</p>
+                                <p class="text-sm text-blue-600">Komputer raksasa</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">🖥️</div>
+                                <p class="font-semibold text-blue-700">1980s</p>
+                                <p class="text-sm text-blue-600">Personal Computer</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">💻</div>
+                                <p class="font-semibold text-blue-700">2000s</p>
+                                <p class="text-sm text-blue-600">Laptop populer</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-300 zoom-hover">
+                                <div class="text-3xl mb-2">📱</div>
+                                <p class="font-semibold text-blue-700">2010s</p>
+                                <p class="text-sm text-blue-600">Era smartphone</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 bg-blue-50 rounded-xl p-6">
+                            <p class="text-blue-700 text-lg">
+                                Komputer terus berkembang menjadi lebih kecil, cepat, dan pintar! 🚀
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Rangkuman Pembelajaran 📋",
+                content: `
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">📋</div>
+                        <h3 class="text-xl font-bold text-blue-800 mb-6">Yang Sudah Kita Pelajari</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-white rounded-xl p-6 border-2 border-blue-300">
+                                <h4 class="font-bold text-blue-800 mb-3">🔧 Hardware</h4>
+                                <ul class="text-left space-y-2 text-blue-700">
+                                    <li>• CPU: Otak komputer</li>
+                                    <li>• RAM: Memori kerja</li>
+                                    <li>• Storage: Penyimpanan data</li>
+                                    <li>• Input/Output: Interaksi user</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white rounded-xl p-6 border-2 border-blue-300">
+                                <h4 class="font-bold text-blue-800 mb-3">💿 Software</h4>
+                                <ul class="text-left space-y-2 text-blue-700">
+                                    <li>• OS: Mengelola sistem</li>
+                                    <li>• Aplikasi: Program khusus</li>
+                                    <li>• Driver: Mengendalikan hardware</li>
+                                    <li>• Utility: Alat bantu sistem</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-6 bg-blue-50 rounded-xl p-6">
+                            <p class="text-blue-700 text-lg font-semibold">
+                                Sekarang kamu sudah siap untuk aktivitas interaktif! 🎉
+                            </p>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+        
+        // Quiz questions
+        const quizQuestions = [
+            {
+                question: "Apa perbedaan utama antara hardware dan software?",
+                options: [
+                    "Hardware bisa dipegang, software tidak bisa dipegang",
+                    "Hardware lebih mahal dari software",
+                    "Hardware berwarna, software tidak berwarna",
+                    "Hardware lebih cepat dari software"
+                ],
+                correct: 0
+            },
+            {
+                question: "Apa fungsi utama CPU dalam komputer?",
+                options: [
+                    "Menyimpan data permanen",
+                    "Menampilkan gambar di layar",
+                    "Memproses instruksi dan perhitungan",
+                    "Mengeluarkan suara"
+                ],
+                correct: 2
+            },
+            {
+                question: "Mana yang termasuk perangkat input?",
+                options: [
+                    "Monitor",
+                    "Speaker",
+                    "Keyboard",
+                    "Printer"
+                ],
+                correct: 2
+            },
+            {
+                question: "Apa fungsi RAM dalam komputer?",
+                options: [
+                    "Menyimpan data permanen",
+                    "Menyimpan data sementara saat program berjalan",
+                    "Menampilkan gambar",
+                    "Mengeluarkan suara"
+                ],
+                correct: 1
+            },
+            {
+                question: "Mana yang termasuk perangkat output?",
+                options: [
+                    "Mouse",
+                    "Keyboard",
+                    "Microphone",
+                    "Monitor"
+                ],
+                correct: 3
+            },
+            {
+                question: "Apa perbedaan antara HDD dan SSD?",
+                options: [
+                    "HDD lebih cepat dari SSD",
+                    "SSD lebih cepat dari HDD",
+                    "HDD dan SSD sama cepat",
+                    "SSD tidak bisa menyimpan data"
+                ],
+                correct: 1
+            },
+            {
+                question: "Apa fungsi motherboard?",
+                options: [
+                    "Menampilkan gambar",
+                    "Mengeluarkan suara",
+                    "Menghubungkan semua komponen komputer",
+                    "Menyimpan data"
+                ],
+                correct: 2
+            },
+            {
+                question: "Mana yang termasuk sistem operasi?",
+                options: [
+                    "Microsoft Word",
+                    "Google Chrome",
+                    "Windows",
+                    "Photoshop"
+                ],
+                correct: 2
+            },
+            {
+                question: "Apa yang terjadi pada data di RAM saat komputer dimatikan?",
+                options: [
+                    "Data tetap tersimpan",
+                    "Data hilang",
+                    "Data dipindah ke CPU",
+                    "Data dipindah ke monitor"
+                ],
+                correct: 1
+            },
+            {
+                question: "Mana yang BUKAN termasuk aplikasi software?",
+                options: [
+                    "Google Chrome",
+                    "Microsoft Word",
+                    "CPU",
+                    "Spotify"
+                ],
+                correct: 2
+            }
+        ];
+        
+        // Initialize
+        function startLearning() {
+            studentName = document.getElementById('studentName').value.trim();
+            if (!studentName) {
+                alert('Silakan masukkan nama kamu terlebih dahulu! 😊');
+                return;
+            }
+            
+            // Initialize audio on first user interaction
+            if (!audioContext) {
+                initializeAudio();
+            }
+            
+            playSound('success');
+            
+            // Update welcome message in S1
+            document.querySelector('#s1 .bg-gradient-to-r p').innerHTML = 
+                `Halo <strong>${studentName}</strong>! 👋<br><br>
+                Pernahkah kamu bertanya-tanya apa yang ada di dalam komputer? 🖥️<br><br>
+                Bagaimana komputer bisa berpikir dan menjalankan program? 🧠<br><br>
+                Ayo kita bongkar dan pelajari komponen-komponen penting komputer! 🔧`;
+            
+            nextSection();
+        }
+        
+        function nextSection() {
+            playSound('click');
+            if (currentSection < 7) {
+                document.getElementById(`s${currentSection}`).classList.add('hidden');
+                currentSection++;
+                document.getElementById(`s${currentSection}`).classList.remove('hidden');
+                updateProgress();
+                
+                // Initialize section-specific content
+                if (currentSection === 2) {
+                    initializeSlides();
+                } else if (currentSection === 6) {
+                    initializeQuiz();
+                }
+            }
+        }
+        
+        function previousSection() {
+            playSound('click');
+            if (currentSection > 0) {
+                document.getElementById(`s${currentSection}`).classList.add('hidden');
+                currentSection--;
+                document.getElementById(`s${currentSection}`).classList.remove('hidden');
+                updateProgress();
+            }
+        }
+        
+        function updateProgress() {
+            const progress = (currentSection / 7) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        }
+        
+        // Slides functionality
+        function initializeSlides() {
+            currentSlide = 0;
+            updateSlideContent();
+            createSlideIndicators();
+        }
+        
+        function updateSlideContent() {
+            const slide = slides[currentSlide];
+            document.getElementById('slideContent').innerHTML = `
+                <div class="slide-enter">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-6 text-center">${slide.title}</h3>
+                    ${slide.content}
+                </div>
+            `;
+            
+            document.getElementById('slideNumber').textContent = currentSlide + 1;
+            
+            // Update button states
+            document.getElementById('prevSlideBtn').disabled = currentSlide === 0;
+            if (currentSlide === slides.length - 1) {
+                document.getElementById('nextSlideBtn').textContent = 'Lanjut ke Aktivitas →';
+                document.getElementById('nextSlideBtn').onclick = nextSection;
+            } else {
+                document.getElementById('nextSlideBtn').textContent = 'Slide Selanjutnya →';
+                document.getElementById('nextSlideBtn').onclick = nextSlide;
+            }
+            
+            updateSlideIndicators();
+        }
+        
+        function createSlideIndicators() {
+            const indicators = document.getElementById('slideIndicators');
+            indicators.innerHTML = '';
+            
+            for (let i = 0; i < slides.length; i++) {
+                const dot = document.createElement('div');
+                dot.className = `w-3 h-3 rounded-full cursor-pointer transition-colors ${i === currentSlide ? 'bg-blue-500' : 'bg-blue-200'}`;
+                dot.onclick = () => goToSlide(i);
+                indicators.appendChild(dot);
+            }
+        }
+        
+        function updateSlideIndicators() {
+            const dots = document.querySelectorAll('#slideIndicators div');
+            dots.forEach((dot, index) => {
+                dot.className = `w-3 h-3 rounded-full cursor-pointer transition-colors ${index === currentSlide ? 'bg-blue-500' : 'bg-blue-200'}`;
+            });
+        }
+        
+        function nextSlide() {
+            playSound('click');
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlideContent();
+            }
+        }
+        
+        function previousSlide() {
+            playSound('click');
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlideContent();
+            }
+        }
+        
+        function goToSlide(index) {
+            playSound('click');
+            currentSlide = index;
+            updateSlideContent();
+        }
+        
+        // Quick quiz functions
+        function selectQuickAnswer(element, isCorrect) {
+            const allCards = element.parentElement.querySelectorAll('.component-card');
+            allCards.forEach(card => {
+                card.classList.remove('correct-answer', 'wrong-answer');
+            });
+            
+            if (isCorrect) {
+                playSound('correct');
+                element.classList.add('correct-answer');
+                document.getElementById('quickResult1').innerHTML = '✅ Benar! Keyboard dan CPU adalah hardware!';
+                document.getElementById('quickResult1').className = 'mt-6 text-lg font-semibold text-blue-600';
+            } else {
+                playSound('wrong');
+                element.classList.add('wrong-answer');
+                document.getElementById('quickResult1').innerHTML = '❌ Coba lagi! Pilih komponen yang bisa dipegang.';
+                document.getElementById('quickResult1').className = 'mt-6 text-lg font-semibold text-red-600';
+            }
+        }
+        
+        function selectQuickAnswer2(element, isCorrect) {
+            const allCards = element.parentElement.querySelectorAll('.component-card');
+            allCards.forEach(card => {
+                card.classList.remove('correct-answer', 'wrong-answer');
+            });
+            
+            if (isCorrect) {
+                playSound('correct');
+                element.classList.add('correct-answer');
+                document.getElementById('quickResult2').innerHTML = '✅ Benar! Monitor dan speaker adalah perangkat output!';
+                document.getElementById('quickResult2').className = 'mt-6 text-lg font-semibold text-blue-600';
+            } else {
+                playSound('wrong');
+                element.classList.add('wrong-answer');
+                document.getElementById('quickResult2').innerHTML = '❌ Coba lagi! Pilih perangkat yang menampilkan hasil.';
+                document.getElementById('quickResult2').className = 'mt-6 text-lg font-semibold text-red-600';
+            }
+        }
+        
+        // Activity 1 functions
+        function setActivity1Level(level) {
+            playSound('click');
+            const content = document.getElementById('activity1Content');
+            let components;
+            
+            if (level === 'easy') {
+                components = [
+                    {name: 'CPU', emoji: '🧠', category: 'hardware'},
+                    {name: 'Windows', emoji: '🪟', category: 'software'},
+                    {name: 'RAM', emoji: '🧮', category: 'hardware'},
+                    {name: 'Chrome', emoji: '🌐', category: 'software'}
+                ];
+            } else if (level === 'medium') {
+                components = [
+                    {name: 'Motherboard', emoji: '🔌', category: 'hardware'},
+                    {name: 'Photoshop', emoji: '🎨', category: 'software'},
+                    {name: 'Keyboard', emoji: '⌨️', category: 'hardware'},
+                    {name: 'Antivirus', emoji: '🛡️', category: 'software'},
+                    {name: 'Monitor', emoji: '🖥️', category: 'hardware'},
+                    {name: 'Spotify', emoji: '🎵', category: 'software'}
+                ];
+            } else {
+                components = [
+                    {name: 'SSD', emoji: '⚡', category: 'hardware'},
+                    {name: 'Driver', emoji: '🔧', category: 'software'},
+                    {name: 'GPU', emoji: '🎮', category: 'hardware'},
+                    {name: 'Compiler', emoji: '⚙️', category: 'software'},
+                    {name: 'Power Supply', emoji: '🔋', category: 'hardware'},
+                    {name: 'Firmware', emoji: '💾', category: 'software'},
+                    {name: 'Heat Sink', emoji: '🌡️', category: 'hardware'},
+                    {name: 'API', emoji: '🔗', category: 'software'}
+                ];
+            }
+            
+            content.innerHTML = `
+                <div class="text-center mb-6">
+                    <h3 class="text-lg font-bold text-blue-800 mb-4">Level ${level.toUpperCase()}: Seret komponen ke kategori yang tepat!</h3>
+                    <p class="text-sm text-blue-600 mb-2">💻 Desktop: Seret dan lepas | 📱 Mobile: Klik untuk memindah</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+                    <div class="bg-orange-50 rounded-xl p-6 border-2 border-orange-300 min-h-48" id="hardwareZone">
+                        <h4 class="text-lg font-bold text-orange-800 text-center mb-4">🔩 Hardware</h4>
+                        <div class="grid grid-cols-2 gap-2" id="hardwareItems"></div>
+                    </div>
+                    <div class="bg-blue-50 rounded-xl p-6 border-2 border-blue-300 min-h-48" id="softwareZone">
+                        <h4 class="text-lg font-bold text-blue-800 text-center mb-4">💿 Software</h4>
+                        <div class="grid grid-cols-2 gap-2" id="softwareItems"></div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 border-2 border-gray-300">
+                    <h4 class="text-lg font-bold text-gray-800 text-center mb-4">🎯 Komponen untuk Disortir</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="componentPool">
+                        ${components.map(component => `
+                            <div class="component-item bg-white border-2 border-blue-300 rounded-lg p-3 text-center cursor-move" 
+                                 draggable="true" data-category="${component.category}">
+                                <div class="text-3xl mb-2">${component.emoji}</div>
+                                <p class="font-semibold text-blue-700 text-sm">${component.name}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div class="text-center mt-6">
+                    <button onclick="checkActivity1()" class="btn-primary text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                        ✅ Periksa Jawaban
+                    </button>
+                    <button onclick="resetActivity1('${level}')" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover ml-4">
+                        🔄 Reset
+                    </button>
+                </div>
+                
+                <div id="activity1Result" class="mt-4 text-center"></div>
+            `;
+            
+            initializeDragAndDrop();
+        }
+        
+        function initializeDragAndDrop() {
+            let draggedElement = null;
+            
+            // Get all zones
+            const componentPool = document.getElementById('componentPool');
+            const hardwareZone = document.getElementById('hardwareItems');
+            const softwareZone = document.getElementById('softwareItems');
+            const hardwareContainer = document.getElementById('hardwareZone');
+            const softwareContainer = document.getElementById('softwareZone');
+            
+            if (!componentPool || !hardwareZone || !softwareZone) {
+                console.error('Required elements not found');
+                return;
+            }
+            
+            // Setup drop zones
+            function setupDropZone(container, targetZone) {
+                if (!container || !targetZone) return;
+                
+                container.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    container.style.backgroundColor = '#dbeafe';
+                    container.style.borderColor = '#3b82f6';
+                });
+                
+                container.addEventListener('dragleave', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    container.style.backgroundColor = '';
+                    container.style.borderColor = '';
+                });
+                
+                container.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    container.style.backgroundColor = '';
+                    container.style.borderColor = '';
+                    
+                    if (draggedElement && targetZone) {
+                        targetZone.appendChild(draggedElement);
+                        
+                        // Visual feedback
+                        draggedElement.style.transform = 'scale(1.1)';
+                        draggedElement.style.transition = 'transform 0.2s ease';
+                        setTimeout(() => {
+                            if (draggedElement) {
+                                draggedElement.style.transform = 'scale(1)';
+                            }
+                        }, 200);
+                        
+                        draggedElement = null;
+                    }
+                });
+            }
+            
+            // Setup all drop zones
+            setupDropZone(hardwareContainer, hardwareZone);
+            setupDropZone(softwareContainer, softwareZone);
+            setupDropZone(componentPool.parentElement, componentPool);
+            
+            // Make items draggable
+            function makeDraggable(item, index) {
+                if (!item) return;
+                
+                item.id = `component-${Date.now()}-${index}`;
+                item.draggable = true;
+                item.style.cursor = 'grab';
+                item.style.userSelect = 'none';
+                
+                item.addEventListener('dragstart', (e) => {
+                    draggedElement = item;
+                    e.dataTransfer.effectAllowed = 'move';
+                    item.style.opacity = '0.5';
+                    item.style.cursor = 'grabbing';
+                });
+                
+                item.addEventListener('dragend', (e) => {
+                    item.style.opacity = '1';
+                    item.style.cursor = 'grab';
+                    draggedElement = null;
+                });
+                
+                // Simple click-to-move for mobile
+                item.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 768) { // Mobile detection
+                        e.preventDefault();
+                        
+                        // Determine target based on current location
+                        let targetZone;
+                        if (item.parentElement === componentPool) {
+                            // Move to hardware zone by default, user can move again if needed
+                            targetZone = hardwareZone;
+                        } else if (item.parentElement === hardwareZone) {
+                            targetZone = softwareZone;
+                        } else if (item.parentElement === softwareZone) {
+                            targetZone = componentPool;
+                        }
+                        
+                        if (targetZone) {
+                            targetZone.appendChild(item);
+                            
+                            // Visual feedback
+                            item.style.transform = 'scale(1.1)';
+                            item.style.transition = 'transform 0.2s ease';
+                            setTimeout(() => {
+                                item.style.transform = 'scale(1)';
+                            }, 200);
+                        }
+                    }
+                });
+            }
+            
+            // Apply to all component items
+            const items = document.querySelectorAll('.component-item');
+            items.forEach((item, index) => {
+                makeDraggable(item, index);
+            });
+        }
+        
+        function checkActivity1() {
+            playSound('click');
+            const hardwareItems = document.querySelectorAll('#hardwareItems .component-item');
+            const softwareItems = document.querySelectorAll('#softwareItems .component-item');
+            
+            let correct = 0;
+            let total = hardwareItems.length + softwareItems.length;
+            
+            hardwareItems.forEach(item => {
+                if (item.dataset.category === 'hardware') correct++;
+            });
+            
+            softwareItems.forEach(item => {
+                if (item.dataset.category === 'software') correct++;
+            });
+            
+            const result = document.getElementById('activity1Result');
+            const currentLevel = getCurrentActivity1Level();
+            
+            if (correct === total) {
+                playSound('levelComplete');
+                result.innerHTML = '🎉 Sempurna! Semua komponen sudah berada di kategori yang tepat!';
+                result.className = 'mt-4 text-center text-lg font-semibold text-blue-600';
+                
+                // Mark current level as completed
+                activity1Levels[currentLevel] = true;
+                updateActivity1LevelButtons();
+                
+                // Check if all levels are completed
+                if (activity1Levels.easy && activity1Levels.medium && activity1Levels.hard) {
+                    activity1Completed = true;
+                    document.getElementById('activity1NextBtn').disabled = false;
+                    document.getElementById('activity1NextBtn').classList.remove('opacity-50', 'cursor-not-allowed');
+                    
+                    // Show completion message
+                    setTimeout(() => {
+                        playSound('success');
+                        result.innerHTML = '🌟 Luar biasa! Kamu telah menyelesaikan semua level! Sekarang bisa lanjut ke aktivitas berikutnya.';
+                        result.className = 'mt-4 text-center text-lg font-semibold text-blue-600';
+                    }, 2000);
+                }
+            } else {
+                playSound('wrong');
+                result.innerHTML = `📊 Benar: ${correct}/${total}. Coba lagi!`;
+                result.className = 'mt-4 text-center text-lg font-semibold text-amber-600';
+            }
+        }
+        
+        function resetActivity1(level) {
+            playSound('click');
+            document.getElementById('activity1Result').innerHTML = '';
+            setActivity1Level(level);
+        }
+        
+        function getCurrentActivity1Level() {
+            const content = document.getElementById('activity1Content');
+            if (content.innerHTML.includes('Level EASY')) return 'easy';
+            if (content.innerHTML.includes('Level MEDIUM')) return 'medium';
+            if (content.innerHTML.includes('Level HARD')) return 'hard';
+            return null;
+        }
+        
+        function updateActivity1LevelButtons() {
+            const buttons = document.querySelectorAll('#s3 .level-btn');
+            buttons.forEach((btn, index) => {
+                const levels = ['easy', 'medium', 'hard'];
+                const level = levels[index];
+                
+                if (activity1Levels[level]) {
+                    btn.innerHTML = btn.innerHTML.replace('😊', '✅').replace('🤔', '✅').replace('🔥', '✅');
+                    btn.classList.add('opacity-75');
+                }
+            });
+        }
+        
+        // Activity 2 functions
+        function setActivity2Level(level) {
+            playSound('click');
+            const content = document.getElementById('activity2Content');
+            let cards;
+            
+            if (level === 'easy') {
+                cards = ['🧠', '⌨️', '🧠', '⌨️'];
+            } else if (level === 'medium') {
+                cards = ['🧠', '⌨️', '🖥️', '🔊', '🧠', '⌨️', '🖥️', '🔊'];
+            } else {
+                cards = ['🧠', '⌨️', '🖥️', '🔊', '🧮', '💾', '🧠', '⌨️', '🖥️', '🔊', '🧮', '💾'];
+            }
+            
+            // Shuffle cards
+            for (let i = cards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cards[i], cards[j]] = [cards[j], cards[i]];
+            }
+            
+            const gridCols = level === 'easy' ? 'grid-cols-2' : level === 'medium' ? 'grid-cols-4' : 'grid-cols-4';
+            
+            content.innerHTML = `
+                <div class="text-center mb-6">
+                    <h3 class="text-lg font-bold text-blue-800 mb-4">Temukan pasangan komponen yang sama!</h3>
+                    <p class="text-blue-600">Pasangan ditemukan: <span id="pairs">0</span>/${cards.length/2}</p>
+                </div>
+                
+                <div class="grid ${gridCols} gap-4 max-w-2xl mx-auto" id="memoryGrid">
+                    ${cards.map((card, index) => `
+                        <div class="memory-card bg-blue-200 border-2 border-blue-400 rounded-xl p-6 text-center cursor-pointer h-24 flex items-center justify-center text-4xl font-bold transition-all hover:bg-blue-300" 
+                             data-card="${card}" data-index="${index}" onclick="flipCard(this)">
+                            💻
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <div class="text-center mt-6">
+                    <button onclick="resetActivity2('${level}')" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                        🔄 Reset Game
+                    </button>
+                </div>
+                
+                <div id="activity2Result" class="mt-4 text-center"></div>
+            `;
+            
+            initializeMemoryGame();
+        }
+        
+        function initializeMemoryGame() {
+            const cards = document.querySelectorAll('.memory-card');
+            window.memoryGame = {
+                flippedCards: [],
+                matches: 0,
+                totalPairs: cards.length / 2,
+                isProcessing: false
+            };
+        }
+        
+        function flipCard(card) {
+            if (!window.memoryGame || 
+                card.classList.contains('flipped') || 
+                card.classList.contains('matched') || 
+                window.memoryGame.flippedCards.length >= 2 ||
+                window.memoryGame.isProcessing) {
+                return;
+            }
+            
+            playSound('click');
+            card.classList.add('flipped');
+            card.textContent = card.dataset.card;
+            card.style.backgroundColor = '#dbeafe';
+            
+            window.memoryGame.flippedCards.push(card);
+            
+            if (window.memoryGame.flippedCards.length === 2) {
+                window.memoryGame.isProcessing = true;
+                setTimeout(() => {
+                    checkMemoryMatch();
+                }, 1000);
+            }
+        }
+        
+        function checkMemoryMatch() {
+            if (!window.memoryGame || window.memoryGame.flippedCards.length !== 2) {
+                return;
+            }
+            
+            const [card1, card2] = window.memoryGame.flippedCards;
+            
+            if (card1.dataset.card === card2.dataset.card) {
+                // Match found
+                playSound('correct');
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                card1.style.backgroundColor = '#bfdbfe';
+                card2.style.backgroundColor = '#bfdbfe';
+                
+                window.memoryGame.matches++;
+                const pairsElement = document.getElementById('pairs');
+                if (pairsElement) {
+                    pairsElement.textContent = window.memoryGame.matches;
+                }
+                
+                if (window.memoryGame.matches === window.memoryGame.totalPairs) {
+                    // Level completed successfully
+                    setTimeout(() => {
+                        playSound('levelComplete');
+                    }, 500);
+                    
+                    const currentLevel = getCurrentActivity2Level();
+                    if (currentLevel) {
+                        activity2Levels[currentLevel] = true;
+                        updateActivity2LevelButtons();
+                        
+                        const resultElement = document.getElementById('activity2Result');
+                        if (resultElement) {
+                            resultElement.innerHTML = '🎉 Selamat! Kamu berhasil menyelesaikan level ini!';
+                            resultElement.className = 'mt-4 text-center text-lg font-semibold text-blue-600';
+                        }
+                        
+                        // Check if all levels are completed
+                        setTimeout(() => {
+                            checkActivity2Completion();
+                        }, 1000);
+                    }
+                }
+            } else {
+                // No match
+                playSound('wrong');
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+                card1.textContent = '💻';
+                card2.textContent = '💻';
+                card1.style.backgroundColor = '#bfdbfe';
+                card2.style.backgroundColor = '#bfdbfe';
+            }
+            
+            window.memoryGame.flippedCards = [];
+            window.memoryGame.isProcessing = false;
+        }
+        
+        function resetActivity2(level) {
+            playSound('click');
+            document.getElementById('pairs').textContent = '0';
+            document.getElementById('activity2Result').innerHTML = '';
+            setActivity2Level(level);
+        }
+        
+        function getCurrentActivity2Level() {
+            const content = document.getElementById('activity2Content');
+            const contentHTML = content.innerHTML;
+            
+            if (contentHTML.includes('4 kartu') || contentHTML.includes('grid-cols-2')) return 'easy';
+            if (contentHTML.includes('8 kartu')) return 'medium';
+            if (contentHTML.includes('12 kartu')) return 'hard';
+            
+            // Fallback: check number of cards
+            const cards = document.querySelectorAll('.memory-card');
+            if (cards.length === 4) return 'easy';
+            if (cards.length === 8) return 'medium';
+            if (cards.length === 12) return 'hard';
+            
+            return null;
+        }
+        
+        function updateActivity2LevelButtons() {
+            const buttons = document.querySelectorAll('#s4 .level-btn');
+            buttons.forEach((btn, index) => {
+                const levels = ['easy', 'medium', 'hard'];
+                const level = levels[index];
+                
+                if (activity2Levels[level]) {
+                    btn.innerHTML = btn.innerHTML.replace('😊', '✅').replace('🤔', '✅').replace('🔥', '✅');
+                    btn.classList.add('opacity-75');
+                }
+            });
+        }
+        
+        function checkActivity2Completion() {
+            console.log('Checking Activity 2 completion:', activity2Levels);
+            
+            if (activity2Levels.easy && activity2Levels.medium && activity2Levels.hard) {
+                activity2Completed = true;
+                const nextBtn = document.getElementById('activity2NextBtn');
+                nextBtn.disabled = false;
+                nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                
+                // Show completion message
+                setTimeout(() => {
+                    playSound('success');
+                    document.getElementById('activity2Result').innerHTML = '🌟 Luar biasa! Kamu telah menyelesaikan semua level Memory Match! Sekarang bisa lanjut ke refleksi.';
+                    document.getElementById('activity2Result').className = 'mt-4 text-center text-lg font-semibold text-blue-600';
+                }, 2000);
+            } else {
+                // Show progress
+                const completed = Object.values(activity2Levels).filter(Boolean).length;
+                if (completed > 0) {
+                    setTimeout(() => {
+                        const currentResult = document.getElementById('activity2Result');
+                        if (currentResult.innerHTML.includes('🎉')) {
+                            currentResult.innerHTML += `<br><br>📊 Progress: ${completed}/3 level selesai. ${completed === 1 ? 'Coba level lainnya!' : completed === 2 ? 'Tinggal 1 level lagi!' : ''}`;
+                        }
+                    }, 3000);
+                }
+            }
+        }
+        
+        // Quiz functions
+        function initializeQuiz() {
+            currentQuestion = 0;
+            quizScore = 0;
+            quizAnswers = new Array(quizQuestions.length).fill(null);
+            updateQuizContent();
+        }
+        
+        function updateQuizContent() {
+            const question = quizQuestions[currentQuestion];
+            document.getElementById('questionNumber').textContent = currentQuestion + 1;
+            
+            document.getElementById('quizContent').innerHTML = `
+                <div class="slide-enter">
+                    <div class="bg-white rounded-xl p-6 border-2 border-blue-300 mb-6">
+                        <h3 class="text-lg font-bold text-blue-800 mb-4">${question.question}</h3>
+                        <div class="space-y-3">
+                            ${question.options.map((option, index) => `
+                                <label class="flex items-center p-3 rounded-lg border-2 border-gray-200 cursor-pointer hover:border-blue-300 transition-colors">
+                                    <input type="radio" name="answer" value="${index}" class="mr-3 text-blue-500" onchange="selectAnswer(${index})">
+                                    <span class="text-blue-700">${option}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    ${quizAnswers[currentQuestion] !== null ? `
+                        <div class="text-center">
+                            <div class="inline-block bg-blue-50 rounded-xl p-4 border-2 border-blue-300">
+                                ${quizAnswers[currentQuestion] === question.correct ? 
+                                    '<span class="text-blue-600 font-semibold">✅ Jawaban Benar!</span>' : 
+                                    '<span class="text-red-600 font-semibold">❌ Jawaban Salah!</span>'
+                                }
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            // Pre-select answer if already answered
+            if (quizAnswers[currentQuestion] !== null) {
+                const radio = document.querySelector(`input[value="${quizAnswers[currentQuestion]}"]`);
+                if (radio) radio.checked = true;
+            }
+            
+            // Update navigation buttons
+            document.getElementById('prevQuestionBtn').disabled = currentQuestion === 0;
+            
+            const nextBtn = document.getElementById('nextQuestionBtn');
+            const isAnswered = quizAnswers[currentQuestion] !== null;
+            
+            if (currentQuestion === quizQuestions.length - 1) {
+                nextBtn.textContent = 'Lihat Hasil →';
+                nextBtn.onclick = finishQuiz;
+            } else {
+                nextBtn.textContent = 'Soal Selanjutnya →';
+                nextBtn.onclick = nextQuestion;
+            }
+            
+            // Enable/disable next button based on whether question is answered
+            nextBtn.disabled = !isAnswered;
+            if (isAnswered) {
+                nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            } else {
+                nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+        }
+        
+        function selectAnswer(answerIndex) {
+            quizAnswers[currentQuestion] = answerIndex;
+            
+            // Play sound based on correctness
+            if (answerIndex === quizQuestions[currentQuestion].correct) {
+                playSound('correct');
+            } else {
+                playSound('wrong');
+            }
+            
+            // Calculate current score
+            quizScore = 0;
+            quizAnswers.forEach((answer, index) => {
+                if (answer === quizQuestions[index].correct) {
+                    quizScore++;
+                }
+            });
+            
+            document.getElementById('currentScore').textContent = quizScore;
+            
+            // Enable next button immediately after selection
+            const nextBtn = document.getElementById('nextQuestionBtn');
+            nextBtn.disabled = false;
+            nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            
+            // Show immediate feedback
+            setTimeout(() => {
+                updateQuizContent();
+            }, 500);
+        }
+        
+        function nextQuestion() {
+            playSound('click');
+            if (currentQuestion < quizQuestions.length - 1) {
+                currentQuestion++;
+                updateQuizContent();
+            }
+        }
+        
+        function previousQuestion() {
+            playSound('click');
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                updateQuizContent();
+            }
+        }
+        
+        function finishQuiz() {
+            playSound('click');
+            
+            // Calculate final score
+            quizScore = 0;
+            quizAnswers.forEach((answer, index) => {
+                if (answer !== null && answer === quizQuestions[index].correct) {
+                    quizScore++;
+                }
+            });
+            
+            // Play completion sound based on score
+            const percentage = (quizScore / quizQuestions.length) * 100;
+            if (percentage >= 80) {
+                setTimeout(() => playSound('success'), 500);
+            } else if (percentage >= 60) {
+                setTimeout(() => playSound('levelComplete'), 500);
+            } else {
+                setTimeout(() => playSound('wrong'), 500);
+            }
+            
+            nextSection(); // Go to wrap-up
+            showFinalResults();
+        }
+        
+        function showFinalResults() {
+            const percentage = (quizScore / quizQuestions.length) * 100;
+            let category, feedback, recommendation;
+            
+            if (percentage >= 80) {
+                category = "Pengayaan";
+                feedback = "🌟 Luar biasa! Kamu sudah memahami komponen komputer dengan sangat baik!";
+                recommendation = "Kamu bisa mencoba belajar tentang assembly komputer atau troubleshooting sebagai pengayaan.";
+            } else if (percentage >= 60) {
+                category = "Standar";
+                feedback = "👍 Bagus! Kamu sudah memahami sebagian besar materi dengan baik.";
+                recommendation = "Terus berlatih dan jangan ragu untuk bertanya jika ada yang belum jelas.";
+            } else {
+                category = "Remedial";
+                feedback = "💪 Jangan menyerah! Mari kita pelajari lagi materi yang belum dipahami.";
+                recommendation = "Disarankan untuk mengulang materi tentang perbedaan hardware-software dan fungsi CPU-RAM.";
+            }
+            
+            document.getElementById('finalResults').innerHTML = `
+                <div class="bg-white rounded-xl p-6 border-2 border-blue-300 mb-6">
+                    <h3 class="text-xl font-bold text-blue-800 mb-4">📊 Hasil Pembelajaran ${studentName}</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600">${quizScore}</div>
+                            <div class="text-sm text-blue-700">Jawaban Benar</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-indigo-600">${percentage.toFixed(0)}%</div>
+                            <div class="text-sm text-indigo-700">Persentase</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg font-bold text-purple-600">${category}</div>
+                            <div class="text-sm text-purple-700">Kategori</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 rounded-lg p-4 mb-4">
+                        <p class="text-blue-700 font-medium">${feedback}</p>
+                    </div>
+                    
+                    <div class="bg-indigo-50 rounded-lg p-4">
+                        <h4 class="font-bold text-indigo-800 mb-2">💡 Rekomendasi:</h4>
+                        <p class="text-indigo-700">${recommendation}</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function restartModule() {
+            playSound('click');
+            currentSection = 0;
+            currentSlide = 0;
+            currentQuestion = 0;
+            studentName = '';
+            quizScore = 0;
+            quizAnswers = [];
+            activity1Completed = false;
+            activity2Completed = false;
+            activity1Levels = {
+                easy: false,
+                medium: false,
+                hard: false
+            };
+            activity2Levels = {
+                easy: false,
+                medium: false,
+                hard: false
+            };
+            
+            // Hide all sections
+            for (let i = 0; i <= 7; i++) {
+                document.getElementById(`s${i}`).classList.add('hidden');
+            }
+            
+            // Show first section
+            document.getElementById('s0').classList.remove('hidden');
+            
+            // Reset form
+            document.getElementById('studentName').value = '';
+            
+            // Reset progress
+            updateProgress();
+            
+            // Reset activity buttons
+            document.getElementById('activity1NextBtn').disabled = true;
+            document.getElementById('activity1NextBtn').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('activity2NextBtn').disabled = true;
+            document.getElementById('activity2NextBtn').classList.add('opacity-50', 'cursor-not-allowed');
+        }
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+            
+            // Add sound effects to all buttons
+            document.querySelectorAll('button').forEach(button => {
+                addButtonSound(button);
+            });
+            
+            // Add sound effects to dynamically created buttons
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    mutation.addedNodes.forEach(function(node) {
+                        if (node.nodeType === 1) { // Element node
+                            const buttons = node.querySelectorAll ? node.querySelectorAll('button') : [];
+                            buttons.forEach(button => {
+                                addButtonSound(button);
+                            });
+                            
+                            if (node.tagName === 'BUTTON') {
+                                addButtonSound(node);
+                            }
+                        }
+                    });
+                });
+            });
+            
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97a8a724537ff93e',t:'MTc1NzEwNTk5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
